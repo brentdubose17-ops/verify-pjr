@@ -1,0 +1,40 @@
+{
+  "name": "verify-pjr",
+  "version": "0.1.0",
+  "description": "Offline verifier for Payment Justification Records (PJR v0.1), Ed25519 receipts, signed tree heads and RFC 9162 Merkle proofs. Zero dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "verify-pjr": "bin/verify-pjr.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "schema",
+    "keys",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "make-fixtures": "node scripts/make-fixtures.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "MIT",
+  "keywords": [
+    "x402",
+    "receipts",
+    "merkle",
+    "rfc9162",
+    "ed25519",
+    "audit-evidence",
+    "agent-payments",
+    "transparency-log"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brentdubose17-ops/verify-pjr.git"
+  }
+}

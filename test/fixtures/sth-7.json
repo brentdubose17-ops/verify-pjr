@@ -1,0 +1,13 @@
+{
+  "type": "sg-sth/1",
+  "log_id": "api.stablecoingateways.com/receipt-log",
+  "tree_size": 7,
+  "root_hash": "060a1767cb6f2d8fb92c08168e3f46245c10161d80558708187ea21d6ff8f1cc",
+  "chain_head": {
+    "seq": 7,
+    "entry_hash": "0d7fc0c9ff379c67795356296649c15e7ccc4e9f793acd944ae629edec1c9f28"
+  },
+  "timestamp": "2026-12-17T20:07:00.000Z",
+  "kid": "test-ed25519-fixture",
+  "sig": "ba6bb94d638777602f97ad7b92a6757983b8df2b2f115ca4dee6d46dabd4be76fe0be4d1952adaa8af5445cbc0acf7575449dd61bba0e32d274584ce5d4bb208"
+}

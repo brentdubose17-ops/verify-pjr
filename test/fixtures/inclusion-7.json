@@ -1,0 +1,10 @@
+{
+  "leaf_index": 2,
+  "tree_size": 7,
+  "leaf_hash": "321b9251c8fb75ff64961621d5de5aa48cf69c4cf261709dbacebe9c6c8ff1b8",
+  "audit_path": [
+    "0775b7fa52f184f8033377eda99812113f5edbb599c39ac8f1f3884ede227784",
+    "0f615008a5fcdd5ec51bb52746acfc4c36b6daa1c92b7c938f6ca130e30fa398",
+    "c7cc49daa65afee7a4969e6e4a7e982b607c5fb64de8ca00a6c1474fbd056eee"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "pjr": "0.1",
+  "profile": "buyer",
+  "record_id": "93f358a663ae2b34fa2ff055c5ad3c9717fd92583742bbbfe6305cb68c6063ea",
+  "state": "delivered",
+  "issued_at": "2026-12-17T12:00:00.000Z",
+  "issuer": {
+    "id": "api.stablecoingateways.com",
+    "kid": "test-ed25519-fixture",
+    "alg": "Ed25519",
+    "key_url": "https://api.stablecoingateways.com/.well-known/receipt-key"
+  },
+  "subject": {
+    "endpoint_id": "fx-reference-rates-v1",
+    "request_hash": "9e6ca7a96aff7cf8937ac1dcc57a3fe13749f3e101f3d4202b01060221ef7cce",
+    "invoice_ref": "fixture-invoice-3"
+  },
+  "mandate": null,
+  "quote": {
+    "amount": "2000",
+    "asset": "XRP",
+    "asset_symbol": "XRP",
+    "network": "xrpl:1",
+    "list_price_usd": null
+  },
+  "check": {
+    "service_version": "fixture-service-version",
+    "data_timestamp": "2026-12-17T07:00:00.000Z",
+    "pipeline_checks": {
+      "input": "pass",
+      "freshness": "pass",
+      "output": "pass",
+      "provenance": "pass"
+    },
+    "provenance_hash": "94ab553b25c7e249500aa1e0faa154591e4402c78324348cad8cb4e102346500",
+    "snapshot_root": null
+  },
+  "settlement": {
+    "rail": "x402-xrpl-testnet",
+    "chain": "xrpl",
+    "network": "xrpl:1",
+    "network_class": "testnet",
+    "facilitator": null,
+    "settled_at": null,
+    "tx_hash": "A18F6100400DA6992258D25CBDF83150F638159873A45855E97994BA98826F7D",
+    "payer": null
+  },
+  "delivery": {
+    "response_hash": "417cc14ffc8c0cb07d1847b6de5fc4aad5b20de02409ccfc9226de0173ab4b07",
+    "returned_with_receipt": true,
+    "buyer_ack": null
+  },
+  "terms": {
+    "version": "2026-12-17",
+    "sha256": "8e743ce6ff99ac2b39fef435df5df82b8ce468f795596b3693b0c0e0af6d5c8d",
+    "status": "published"
+  },
+  "log": {
+    "log_id": "api.stablecoingateways.com/receipt-log",
+    "seq": 3,
+    "leaf_index": 2,
+    "prev_entry_hash": "2ae666201a88f956ed6e5f31e34a7983d494f69369da03bdf58661d72d618ed0",
+    "entry_hash": "38c959096d72580767cd9b33a2460ae35f933a7a495ebf32b62a5ae2030222e1",
+    "leaf_hash": "321b9251c8fb75ff64961621d5de5aa48cf69c4cf261709dbacebe9c6c8ff1b8"
+  },
+  "labels": [
+    "testnet"
+  ],
+  "refers_to": null,
+  "amendment": null,
+  "attestation": {
+    "format": "sg-receipt-v1",
+    "record_id_rule": "sha256(canonical(signed_receipt)); canonical = JSON with keys sorted, no whitespace, undefined dropped",
+    "source_receipt": {
+      "v": 1,
+      "kid": "test-ed25519-fixture",
+      "endpoint_id": "fx-reference-rates-v1",
+      "ts": "2026-12-17T12:00:00.000Z",
+      "price": {
+        "amount": "2000",
+        "asset": "XRP",
+        "network": "xrpl:1"
+      },
+      "rail": "x402-xrpl-testnet",
+      "chain": "xrpl",
+      "tx_hash": "A18F6100400DA6992258D25CBDF83150F638159873A45855E97994BA98826F7D",
+      "invoice_id": "fixture-invoice-3",
+      "request_hash": "9e6ca7a96aff7cf8937ac1dcc57a3fe13749f3e101f3d4202b01060221ef7cce",
+      "response_hash": "417cc14ffc8c0cb07d1847b6de5fc4aad5b20de02409ccfc9226de0173ab4b07",
+      "log_seq": 3,
+      "log_prev": "2ae666201a88f956ed6e5f31e34a7983d494f69369da03bdf58661d72d618ed0",
+      "evidence": {
+        "service_version": "fixture-service-version",
+        "data_timestamp": "2026-12-17T07:00:00.000Z",
+        "validation": "input=pass;freshness=pass;output=pass;provenance=pass",
+        "terms_version": "2026-12-17",
+        "terms_hash": "8e743ce6ff99ac2b39fef435df5df82b8ce468f795596b3693b0c0e0af6d5c8d",
+        "provenance_hash": "94ab553b25c7e249500aa1e0faa154591e4402c78324348cad8cb4e102346500"
+      },
+      "sig": "c966b715e293c824a524fbad6c9fdb6d475e1ff3817a38ab1f62b4702d2c454fe2b68f0dc9b3532aab01e8d38fa0d3dffc2ae52a73dab1c5939d365f44ef340d"
+    }
+  }
+}

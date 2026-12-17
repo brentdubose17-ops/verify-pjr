@@ -1,0 +1,10 @@
+{
+  "note": "TEST ONLY key for synthetic fixtures. Never trust this kid for real records.",
+  "keys": [
+    {
+      "kid": "test-ed25519-fixture",
+      "alg": "Ed25519",
+      "public_key_hex": "b3174d6c52fa0e22e5288e883b29d90fcd671ab7bbda86a141d6cacb81a614a3"
+    }
+  ]
+}

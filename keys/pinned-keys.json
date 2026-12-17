@@ -1,0 +1,18 @@
+{
+  "note": "Pinned Ed25519 public keys for api.stablecoingateways.com. Public keys only; they control no funds. Compare with https://api.stablecoingateways.com/.well-known/receipt-key before trusting a new kid.",
+  "keys": [
+    {
+      "kid": "rcpt-ed25519-2026-10-a",
+      "alg": "Ed25519",
+      "public_key_hex": "245b474141d07233ab4b232493f4dc5512e14dfc227025012963e4dcab975592",
+      "signs": [
+        "sg-receipt-v1"
+      ],
+      "planned_also_signs_after_phase_a": [
+        "sg-sth/1"
+      ],
+      "source": "https://api.stablecoingateways.com/.well-known/receipt-key",
+      "pinned_at": "2026-12-17"
+    }
+  ]
+}

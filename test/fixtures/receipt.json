@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "kid": "test-ed25519-fixture",
+  "endpoint_id": "fx-reference-rates-v1",
+  "ts": "2026-12-17T12:00:00.000Z",
+  "price": {
+    "amount": "2000",
+    "asset": "XRP",
+    "network": "xrpl:1"
+  },
+  "rail": "x402-xrpl-testnet",
+  "chain": "xrpl",
+  "tx_hash": "A18F6100400DA6992258D25CBDF83150F638159873A45855E97994BA98826F7D",
+  "invoice_id": "fixture-invoice-3",
+  "request_hash": "9e6ca7a96aff7cf8937ac1dcc57a3fe13749f3e101f3d4202b01060221ef7cce",
+  "response_hash": "417cc14ffc8c0cb07d1847b6de5fc4aad5b20de02409ccfc9226de0173ab4b07",
+  "log_seq": 3,
+  "log_prev": "2ae666201a88f956ed6e5f31e34a7983d494f69369da03bdf58661d72d618ed0",
+  "evidence": {
+    "service_version": "fixture-service-version",
+    "data_timestamp": "2026-12-17T07:00:00.000Z",
+    "validation": "input=pass;freshness=pass;output=pass;provenance=pass",
+    "terms_version": "2026-12-17",
+    "terms_hash": "8e743ce6ff99ac2b39fef435df5df82b8ce468f795596b3693b0c0e0af6d5c8d",
+    "provenance_hash": "94ab553b25c7e249500aa1e0faa154591e4402c78324348cad8cb4e102346500"
+  },
+  "sig": "c966b715e293c824a524fbad6c9fdb6d475e1ff3817a38ab1f62b4702d2c454fe2b68f0dc9b3532aab01e8d38fa0d3dffc2ae52a73dab1c5939d365f44ef340d"
+}

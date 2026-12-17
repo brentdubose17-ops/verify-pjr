@@ -1,0 +1,978 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://api.stablecoingateways.com/schemas/pjr-v0.1.schema.json",
+  "title": "Payment Justification Record (PJR) v0.1 (validation keywords only)",
+  "type": "object",
+  "additionalProperties": false,
+  "propertyNames": {
+    "$ref": "#/$defs/factName"
+  },
+  "required": [
+    "pjr",
+    "profile",
+    "record_id",
+    "state",
+    "issued_at",
+    "issuer",
+    "subject",
+    "mandate",
+    "quote",
+    "check",
+    "settlement",
+    "delivery",
+    "terms",
+    "log",
+    "labels",
+    "refers_to",
+    "amendment",
+    "attestation"
+  ],
+  "properties": {
+    "pjr": {
+      "const": "0.1"
+    },
+    "profile": {
+      "enum": [
+        "buyer",
+        "public"
+      ]
+    },
+    "record_id": {
+      "$ref": "#/$defs/hex64"
+    },
+    "state": {
+      "enum": [
+        "prepared",
+        "checked",
+        "settled",
+        "delivered",
+        "disputed",
+        "reversed",
+        "corrected"
+      ]
+    },
+    "issued_at": {
+      "$ref": "#/$defs/isoTime"
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "id",
+        "kid",
+        "alg",
+        "key_url"
+      ],
+      "properties": {
+        "id": {
+          "const": "api.stablecoingateways.com"
+        },
+        "kid": {
+          "$ref": "#/$defs/factToken"
+        },
+        "alg": {
+          "const": "Ed25519"
+        },
+        "key_url": {
+          "const": "https://api.stablecoingateways.com/.well-known/receipt-key"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "endpoint_id",
+        "request_hash",
+        "invoice_ref"
+      ],
+      "properties": {
+        "endpoint_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{2,64}-v[0-9]+$"
+        },
+        "request_hash": {
+          "$ref": "#/$defs/hex64"
+        },
+        "invoice_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:._-]{1,128}$"
+        }
+      }
+    },
+    "mandate": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "protocol",
+            "mandate_type",
+            "commitment",
+            "issuer_check"
+          ],
+          "properties": {
+            "protocol": {
+              "enum": [
+                "x402",
+                "ap2",
+                "mpp",
+                "other"
+              ]
+            },
+            "mandate_type": {
+              "enum": [
+                "intent",
+                "cart",
+                "payment",
+                "session",
+                "payment_payload",
+                "none_presented"
+              ]
+            },
+            "commitment": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hex64"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "issuer_check": {
+              "enum": [
+                "not_checked",
+                "signature_valid",
+                "signature_invalid",
+                "unsupported_format"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "amount",
+        "asset",
+        "asset_symbol",
+        "network",
+        "list_price_usd"
+      ],
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]{1,30}(\\.[0-9]{1,18})?$"
+        },
+        "asset": {
+          "$ref": "#/$defs/factToken"
+        },
+        "asset_symbol": {
+          "oneOf": [
+            {
+              "enum": [
+                "USDC",
+                "XRP",
+                "RLUSD"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "network": {
+          "$ref": "#/$defs/caip2"
+        },
+        "list_price_usd": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{1,6}(\\.[0-9]{1,6})?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "service_version",
+            "data_timestamp",
+            "pipeline_checks",
+            "provenance_hash",
+            "snapshot_root"
+          ],
+          "properties": {
+            "service_version": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/factToken"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "data_timestamp": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/isoTime"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pipeline_checks": {
+              "type": "object",
+              "additionalProperties": false,
+              "propertyNames": {
+                "$ref": "#/$defs/factName"
+              },
+              "required": [
+                "input",
+                "freshness",
+                "output",
+                "provenance"
+              ],
+              "properties": {
+                "input": {
+                  "$ref": "#/$defs/pipelineOutcome"
+                },
+                "freshness": {
+                  "$ref": "#/$defs/pipelineOutcome"
+                },
+                "output": {
+                  "$ref": "#/$defs/pipelineOutcome"
+                },
+                "provenance": {
+                  "$ref": "#/$defs/pipelineOutcome"
+                }
+              }
+            },
+            "provenance_hash": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hex64"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "snapshot_root": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hex64"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "settlement": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "rail",
+            "chain",
+            "network",
+            "network_class",
+            "facilitator",
+            "settled_at"
+          ],
+          "properties": {
+            "rail": {
+              "$ref": "#/$defs/factToken"
+            },
+            "chain": {
+              "$ref": "#/$defs/factToken"
+            },
+            "network": {
+              "$ref": "#/$defs/caip2"
+            },
+            "network_class": {
+              "enum": [
+                "mainnet",
+                "testnet"
+              ]
+            },
+            "tx_hash": {
+              "type": "string",
+              "pattern": "^(0x)?[0-9A-Fa-f]{40,128}$"
+            },
+            "payer": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/chainAddress"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "facilitator": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/factToken"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "settled_at": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/isoTime"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "delivery": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "response_hash",
+            "returned_with_receipt",
+            "buyer_ack"
+          ],
+          "properties": {
+            "response_hash": {
+              "$ref": "#/$defs/hex64"
+            },
+            "returned_with_receipt": {
+              "type": "boolean"
+            },
+            "buyer_ack": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "propertyNames": {
+                    "$ref": "#/$defs/factName"
+                  },
+                  "required": [
+                    "ack_hash",
+                    "acked_at"
+                  ],
+                  "properties": {
+                    "ack_hash": {
+                      "$ref": "#/$defs/hex64"
+                    },
+                    "acked_at": {
+                      "$ref": "#/$defs/isoTime"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "terms": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "version",
+            "sha256",
+            "status"
+          ],
+          "properties": {
+            "version": {
+              "$ref": "#/$defs/factToken"
+            },
+            "sha256": {
+              "$ref": "#/$defs/hex64"
+            },
+            "status": {
+              "enum": [
+                "placeholder",
+                "published"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "log_id",
+        "seq",
+        "leaf_index",
+        "prev_entry_hash",
+        "entry_hash",
+        "leaf_hash"
+      ],
+      "properties": {
+        "log_id": {
+          "const": "api.stablecoingateways.com/receipt-log"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "leaf_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prev_entry_hash": {
+          "$ref": "#/$defs/hex64"
+        },
+        "entry_hash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/hex64"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaf_hash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/hex64"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "self-test",
+          "testnet"
+        ]
+      }
+    },
+    "refers_to": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hex64"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amendment": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "propertyNames": {
+            "$ref": "#/$defs/factName"
+          },
+          "required": [
+            "reason_code",
+            "evidence_hashes",
+            "corrected_fields",
+            "effective_at"
+          ],
+          "properties": {
+            "reason_code": {
+              "enum": [
+                "dispute_opened",
+                "dispute_withdrawn",
+                "refund_observed_onchain",
+                "settlement_not_final",
+                "upstream_data_corrected",
+                "record_field_corrected",
+                "duplicate_settlement_observed"
+              ]
+            },
+            "evidence_hashes": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "$ref": "#/$defs/hex64"
+              }
+            },
+            "corrected_fields": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "maxItems": 32,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(/[a-z_]{1,40}){1,4}$"
+                  }
+                }
+              ]
+            },
+            "effective_at": {
+              "$ref": "#/$defs/isoTime"
+            }
+          }
+        }
+      ]
+    },
+    "withheld": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "settlement.payer",
+          "settlement.tx_hash",
+          "attestation.source_receipt"
+        ]
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "format",
+        "record_id_rule"
+      ],
+      "properties": {
+        "format": {
+          "const": "sg-receipt-v1"
+        },
+        "record_id_rule": {
+          "const": "sha256(canonical(signed_receipt)); canonical = JSON with keys sorted, no whitespace, undefined dropped"
+        },
+        "source_receipt": {
+          "$ref": "#/$defs/sourceReceiptV1"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "disputed",
+              "reversed",
+              "corrected"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "refers_to": {
+            "$ref": "#/$defs/hex64"
+          },
+          "amendment": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "refers_to": {
+            "type": "null"
+          },
+          "amendment": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "checked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "check": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "settled",
+              "delivered"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "settlement": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "delivered"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "delivery": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "public"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withheld"
+        ],
+        "properties": {
+          "settlement": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "payer"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "tx_hash"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "attestation": {
+            "not": {
+              "required": [
+                "source_receipt"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "withheld"
+          ]
+        },
+        "properties": {
+          "attestation": {
+            "required": [
+              "source_receipt"
+            ]
+          },
+          "settlement": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "tx_hash",
+                  "payer"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "verdictWords": {
+      "pattern": "([Cc]ompl[iy]an|[Aa]pprov|[Vv]erdict|[Cc]ertif|[Cc]leared|[Ss]anction[_ -]?free|[Ss]afe[_ -]?to|[Rr]isk[_ -]?(score|rating|level)|[Ll]iabilit|[Gg]uarantee|[Ss]hield|[Ww]hitelist|[Bb]lacklist|[Pp]ass[_ -]?fail)"
+    },
+    "factName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "not": {
+        "pattern": "([Cc]ompl[iy]an|[Aa]pprov|[Vv]erdict|[Cc]ertif|[Cc]leared|[Ss]anction[_ -]?free|[Ss]afe[_ -]?to|[Rr]isk[_ -]?(score|rating|level)|[Ll]iabilit|[Gg]uarantee|[Ss]hield|[Ww]hitelist|[Bb]lacklist|[Pp]ass[_ -]?fail)"
+      }
+    },
+    "factToken": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:/@+-]{1,128}$",
+      "not": {
+        "pattern": "([Cc]ompl[iy]an|[Aa]pprov|[Vv]erdict|[Cc]ertif|[Cc]leared|[Ss]anction[_ -]?free|[Ss]afe[_ -]?to|[Rr]isk[_ -]?(score|rating|level)|[Ll]iabilit|[Gg]uarantee|[Ss]hield|[Ww]hitelist|[Bb]lacklist|[Pp]ass[_ -]?fail)"
+      }
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "isoTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
+    },
+    "caip2": {
+      "type": "string",
+      "pattern": "^[-a-z0-9]{3,8}:[-_a-zA-Z0-9]{1,32}$"
+    },
+    "chainAddress": {
+      "type": "string",
+      "pattern": "^(0x[0-9a-fA-F]{40}|r[1-9A-HJ-NP-Za-km-z]{24,34})$"
+    },
+    "pipelineOutcome": {
+      "oneOf": [
+        {
+          "enum": [
+            "pass",
+            "stale",
+            "n/a",
+            "missing",
+            "incomplete",
+            "error"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceReceiptV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {
+        "$ref": "#/$defs/factName"
+      },
+      "required": [
+        "v",
+        "kid",
+        "endpoint_id",
+        "ts",
+        "price",
+        "rail",
+        "chain",
+        "tx_hash",
+        "invoice_id",
+        "request_hash",
+        "response_hash",
+        "sig"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "kid": {
+          "$ref": "#/$defs/factToken"
+        },
+        "endpoint_id": {
+          "type": "string"
+        },
+        "ts": {
+          "$ref": "#/$defs/isoTime"
+        },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "asset",
+            "network"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "asset": {
+              "type": "string"
+            },
+            "network": {
+              "type": "string"
+            }
+          }
+        },
+        "rail": {
+          "type": "string"
+        },
+        "chain": {
+          "type": "string"
+        },
+        "tx_hash": {
+          "type": "string"
+        },
+        "payer": {
+          "type": "string"
+        },
+        "invoice_id": {
+          "type": "string"
+        },
+        "request_hash": {
+          "$ref": "#/$defs/hex64"
+        },
+        "response_hash": {
+          "$ref": "#/$defs/hex64"
+        },
+        "log_seq": {
+          "type": "integer"
+        },
+        "log_prev": {
+          "$ref": "#/$defs/hex64"
+        },
+        "label": {
+          "const": "self-test"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "service_version",
+            "data_timestamp",
+            "validation",
+            "terms_version",
+            "terms_hash",
+            "provenance_hash"
+          ],
+          "properties": {
+            "service_version": {
+              "type": "string"
+            },
+            "data_timestamp": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validation": {
+              "type": "string"
+            },
+            "terms_version": {
+              "type": "string"
+            },
+            "terms_hash": {
+              "$ref": "#/$defs/hex64"
+            },
+            "provenance_hash": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/hex64"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "pjr": {
+          "type": "object"
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}$"
+        }
+      }
+    }
+  }
+}
