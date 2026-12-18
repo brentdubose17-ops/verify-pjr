@@ -36,5 +36,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/brentdubose17-ops/verify-pjr.git"
-  }
+  },
+  "homepage": "https://github.com/brentdubose17-ops/verify-pjr#readme"
 }
